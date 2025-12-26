@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Price Predictor | AI Powered</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-car-side"></i> AutoEstimate AI</h1>
+            <p class="subtitle">Predict the market value of your vehicle instantly.</p>
+        </header>
+
+        <main class="glass-card">
+            <form id="prediction-form">
+                <div class="form-group">
+                    <label for="brand"><i class="fas fa-tag"></i> Brand</label>
+                    <div class="select-wrapper">
+                        <select id="brand" name="brand" required>
+                            <option value="" disabled selected>Select Make</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Honda">Honda</option>
+                            <option value="Ford">Ford</option>
+                            <option value="BMW">BMW</option>
+                            <option value="Audi">Audi</option>
+                            <!-- Add more if model supports it -->
+                        </select>
+                        <i class="fas fa-chevron-down dropdown-icon"></i>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="year"><i class="fas fa-calendar-alt"></i> Year</label>
+                        <input type="number" id="year" name="year" min="1990" max="2025" placeholder="e.g. 2020" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mileage"><i class="fas fa-tachometer-alt"></i> Mileage (km)</label>
+                        <input type="number" id="mileage" name="mileage" min="0" placeholder="e.g. 45000" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="predict-btn">
+                    <span>Calculate Value</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div id="result-container" class="hidden">
+                <div class="divider"></div>
+                <div class="result-box">
+                    <span class="result-label">Estimated Price</span>
+                    <h2 id="prediction-result" class="counter">$0.00</h2>
+                    <p class="result-note">Based on current market trends via AI.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 AutoEstimate AI. Built with precision.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
